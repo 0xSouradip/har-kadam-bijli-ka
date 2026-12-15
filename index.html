@@ -10,7 +10,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -37,6 +37,7 @@
                     },
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
                         display: ['Outfit', 'sans-serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
                     },
@@ -64,6 +65,8 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Chart.js for Live Data Analytics -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Three.js CDN for Scroll-Controlled 3D Opening Scene -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 
     <!-- Custom Stylesheet -->
     <link rel="stylesheet" href="styles.css">
@@ -74,21 +77,21 @@
     <div class="h-1 w-full bg-gradient-to-r from-emerald-500 via-cyan-400 to-amber-400 fixed top-0 z-50"></div>
 
     <!-- Navigation Bar -->
-    <header class="fixed top-1 left-0 right-0 z-40 bg-railway-900/85 backdrop-blur-md border-b border-slate-800/80 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <header class="fixed top-1 left-0 right-0 z-40 bg-railway-900/65 backdrop-blur-xl border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <!-- Brand Logo -->
-            <a href="#hero" class="flex items-center gap-3 group">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 via-cyan-500 to-amber-500 p-[2px] shadow-lg shadow-cyan-500/20 group-hover:shadow-emerald-500/40 transition">
-                    <div class="w-full h-full bg-railway-900 rounded-[10px] flex items-center justify-center">
-                        <i data-lucide="zap" class="w-6 h-6 text-cyan-400 group-hover:text-emerald-400 transition animate-pulse"></i>
+            <a href="#opening-3d" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 via-emerald-500 to-cyan-500 p-[1.5px] shadow-lg shadow-amber-500/20 group-hover:shadow-amber-400/40 transition">
+                    <div class="w-full h-full bg-railway-900 rounded-[7px] flex items-center justify-center">
+                        <i data-lucide="zap" class="w-5 h-5 text-amber-400 group-hover:text-emerald-400 transition animate-pulse"></i>
                     </div>
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="font-display font-extrabold text-xl tracking-tight text-white group-hover:text-cyan-300 transition">HAR KADAM BIJLI KA</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Hybrid Clean Power</span>
+                        <span class="font-display font-extrabold text-lg tracking-tight text-white group-hover:text-amber-300 transition">HAR KADAM BIJLI KA</span>
+                        <span class="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">Hybrid Clean Power</span>
                     </div>
-                    <p class="text-xs text-slate-400 font-medium">Kinetic &amp; Solar Microgrid for Railway Stations</p>
+                    <p class="hidden md:block text-[11px] text-slate-400 font-light">Kinetic &amp; Solar Microgrid for Railway Stations</p>
                 </div>
             </a>
 
@@ -144,6 +147,126 @@
             </div>
         </div>
     </header>
+
+    <!-- SCROLL-CONTROLLED 3D OPENING EXPERIENCE -->
+    <section id="opening-3d" aria-label="Interactive 3D Railway Station Sunrise Journey" class="relative w-full h-[460vh] bg-railway-900">
+        <div class="sticky top-0 w-full h-screen overflow-hidden">
+            <!-- Three.js WebGL Canvas -->
+            <canvas id="station3dCanvas" class="w-full h-full block"></canvas>
+
+            <!-- Cinematic Dark Scrims for Text Readability -->
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-railway-900/55 via-transparent to-railway-900/85"></div>
+            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(6,13,21,0.52)_0%,rgba(6,13,21,0.12)_65%,transparent_100%)]"></div>
+
+            <!-- Stage 1: Aerial Sunrise View -->
+            <div data-stage="0" class="stage-overlay is-active absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none">
+                <div class="max-w-3xl px-6 py-7 rounded-3xl bg-railway-900/45 backdrop-blur-sm border border-white/10 shadow-2xl">
+                    <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-amber-300 font-sans font-light mb-3">
+                        Indian Railways &bull; Clean Energy Microgrid
+                    </p>
+                    <h2 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-wide text-white leading-tight mb-4">
+                        HAR KADAM <span class="text-amber-300 italic">BIJLI KA</span>
+                    </h2>
+                    <p class="font-sans font-light text-sm sm:text-lg text-slate-200/90 max-w-2xl mx-auto leading-relaxed">
+                        A Hybrid Kinetic &amp; Solar Energy Harvesting Ecosystem for Modern Railway Stations
+                    </p>
+                </div>
+            </div>
+
+            <!-- Stage 2: Descend Toward Platform Entrance -->
+            <div data-stage="1" class="stage-overlay absolute inset-0 flex flex-col items-start justify-end pb-24 sm:pb-28 px-6 sm:px-14 lg:px-24 pointer-events-none">
+                <div class="max-w-2xl px-6 py-6 rounded-2xl bg-gradient-to-r from-railway-900/85 via-railway-900/65 to-transparent backdrop-blur-sm border-l-2 border-amber-400">
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-amber-300 font-sans font-light mb-2">
+                        Nationwide Scale
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white leading-tight mb-2">
+                        24M+ commuters across <span class="text-amber-300">7,300+</span> stations
+                    </h2>
+                    <p class="font-sans font-light text-sm sm:text-base text-slate-300">
+                        Transforming daily platform footfall into decentralized clean electricity.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Stage 3: Glide Under the Solar Roof -->
+            <div data-stage="2" class="stage-overlay absolute inset-0 flex flex-col items-end justify-center text-right px-6 sm:px-14 lg:px-24 pointer-events-none">
+                <div class="max-w-2xl px-6 py-6 rounded-2xl bg-gradient-to-l from-railway-900/85 via-railway-900/65 to-transparent backdrop-blur-sm border-r-2 border-amber-400">
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-amber-300 font-sans font-light mb-2">
+                        Unified Architecture
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white leading-tight mb-2">
+                        Kinetic tiles + bifacial solar + <span class="text-amber-300">AI microgrid</span>
+                    </h2>
+                    <p class="font-sans font-light text-sm sm:text-base text-slate-300">
+                        Dual-source generation beneath sunlit platform canopies and busy concourses.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Stage 4: Low Camera Close to Glowing Footstep Tiles -->
+            <div data-stage="3" class="stage-overlay absolute inset-0 flex flex-col items-start justify-end pb-24 sm:pb-28 px-6 sm:px-14 lg:px-24 pointer-events-none">
+                <div class="max-w-2xl px-6 py-6 rounded-2xl bg-gradient-to-r from-railway-900/88 via-railway-900/70 to-transparent backdrop-blur-sm border-l-2 border-amber-400">
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-amber-300 font-sans font-light mb-2">
+                        Harvested Telemetry
+                    </p>
+                    <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2 mb-2">
+                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white">
+                            <span class="text-amber-300">3-7 J</span> per step
+                        </h2>
+                        <span class="text-slate-500 text-2xl font-light">/</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white">
+                            <span class="text-amber-300">1.2 MWp</span>
+                        </h2>
+                    </div>
+                    <p class="font-sans font-light text-sm sm:text-base text-slate-300">
+                        Amber piezo-kinetic pulses routed straight to the station power hub.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Stage 5: Lift Out Toward Sunrise Horizon -->
+            <div data-stage="4" class="stage-overlay absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none">
+                <div class="max-w-3xl px-7 py-8 rounded-3xl bg-railway-900/60 backdrop-blur-md border border-amber-400/25 shadow-2xl pointer-events-auto">
+                    <p class="text-[11px] uppercase tracking-[0.28em] text-amber-300 font-sans font-light mb-3">
+                        Ready to Explore
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-white leading-tight mb-6">
+                        Power Every Step. <span class="text-amber-300 italic">Illuminate Every Station.</span>
+                    </h2>
+                    <div class="flex flex-wrap items-center justify-center gap-4">
+                        <a href="#simulator" class="px-6 py-3.5 rounded-xl font-sans font-semibold text-sm bg-gradient-to-r from-amber-400 via-amber-500 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 shadow-lg shadow-amber-500/25 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                            <i data-lucide="play-circle" class="w-4 h-4"></i>
+                            <span>Launch Energy Simulator</span>
+                        </a>
+                        <a href="#blueprint" class="px-6 py-3.5 rounded-xl font-sans font-medium text-sm bg-railway-900/80 hover:bg-railway-800 text-slate-100 border border-amber-400/40 hover:border-amber-300 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                            <i data-lucide="map" class="w-4 h-4 text-amber-300"></i>
+                            <span>Explore Station Blueprint</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vertical Stage Progress Indicator -->
+            <div id="stageProgressRail" class="hidden sm:flex flex-col items-center gap-3 absolute right-6 top-1/2 -translate-y-1/2 z-20">
+                <button data-jump="0.02" aria-label="Stage 1: Aerial Sunrise" class="stage-dot is-active w-2.5 h-2.5 rounded-full bg-amber-400 transition-all"></button>
+                <button data-jump="0.25" aria-label="Stage 2: Platform Entrance" class="stage-dot w-2 h-2 rounded-full bg-white/35 hover:bg-amber-300 transition-all"></button>
+                <button data-jump="0.48" aria-label="Stage 3: Solar Roof" class="stage-dot w-2 h-2 rounded-full bg-white/35 hover:bg-amber-300 transition-all"></button>
+                <button data-jump="0.72" aria-label="Stage 4: Glowing Tiles" class="stage-dot w-2 h-2 rounded-full bg-white/35 hover:bg-amber-300 transition-all"></button>
+                <button data-jump="0.93" aria-label="Stage 5: Sunrise Horizon" class="stage-dot w-2 h-2 rounded-full bg-white/35 hover:bg-amber-300 transition-all"></button>
+            </div>
+
+            <!-- Bottom Scroll Hint & Skip Link -->
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-4">
+                <div id="scrollCue" class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-railway-900/60 backdrop-blur-md border border-white/10 text-[11px] uppercase tracking-[0.2em] text-slate-300 font-sans font-light transition-opacity duration-500">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+                    <span>Scroll to fly through station</span>
+                </div>
+                <a href="#hero" class="px-3.5 py-1.5 rounded-full bg-railway-900/60 hover:bg-railway-800 backdrop-blur-md border border-white/10 hover:border-amber-400/40 text-[11px] uppercase tracking-wider text-amber-300 font-sans font-light transition">
+                    Skip &darr;
+                </a>
+            </div>
+        </div>
+    </section>
 
     <!-- HERO SECTION -->
     <section id="hero" class="relative pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden">
@@ -1229,6 +1352,7 @@
     </div>
 
     <!-- Scripts -->
+    <script src="station3d.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
