@@ -579,7 +579,7 @@
 
     let targetProgress = 0;
     let currentProgress = 0;
-    let activeStage = 0;
+    let activeStage = -1;
 
     function computeScrollProgress() {
         const rect = container.getBoundingClientRect();
@@ -598,7 +598,11 @@
         if (stage !== activeStage) {
             activeStage = stage;
             stageOverlays.forEach((el, idx) => {
-                el.classList.toggle('is-active', idx === stage);
+                const isActive = idx === stage;
+                el.classList.toggle('is-active', isActive);
+                el.style.opacity = isActive ? '1' : '0';
+                el.style.visibility = isActive ? 'visible' : 'hidden';
+                el.style.transform = isActive ? 'translateY(0px)' : 'translateY(18px)';
             });
             stageDots.forEach((dot, idx) => {
                 dot.classList.toggle('is-active', idx === stage);

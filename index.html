@@ -69,7 +69,7 @@
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 
     <!-- Custom Stylesheet -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body class="bg-railway-900 text-slate-100 font-sans selection:bg-eco-cyan selection:text-black overflow-x-clip">
 
@@ -174,7 +174,7 @@
             </div>
 
             <!-- Stage 2: Descend Toward Platform Entrance -->
-            <div data-stage="1" class="stage-overlay absolute inset-0 flex flex-col items-start justify-end pb-24 sm:pb-28 px-6 sm:px-14 lg:px-24 pointer-events-none">
+            <div data-stage="1" style="opacity:0;visibility:hidden;" class="stage-overlay absolute inset-0 flex flex-col items-start justify-end pb-24 sm:pb-28 px-6 sm:px-14 lg:px-24 pointer-events-none">
                 <div class="max-w-2xl px-6 py-6 rounded-2xl bg-gradient-to-r from-railway-900/85 via-railway-900/65 to-transparent backdrop-blur-sm border-l-2 border-amber-400">
                     <p class="text-[11px] uppercase tracking-[0.25em] text-amber-300 font-sans font-light mb-2">
                         Nationwide Scale
@@ -189,7 +189,7 @@
             </div>
 
             <!-- Stage 3: Glide Under the Solar Roof -->
-            <div data-stage="2" class="stage-overlay absolute inset-0 flex flex-col items-end justify-center text-right px-6 sm:px-14 lg:px-24 pointer-events-none">
+            <div data-stage="2" style="opacity:0;visibility:hidden;" class="stage-overlay absolute inset-0 flex flex-col items-end justify-center text-right px-6 sm:px-14 lg:px-24 pointer-events-none">
                 <div class="max-w-2xl px-6 py-6 rounded-2xl bg-gradient-to-l from-railway-900/85 via-railway-900/65 to-transparent backdrop-blur-sm border-r-2 border-amber-400">
                     <p class="text-[11px] uppercase tracking-[0.25em] text-amber-300 font-sans font-light mb-2">
                         Unified Architecture
@@ -204,7 +204,7 @@
             </div>
 
             <!-- Stage 4: Low Camera Close to Glowing Footstep Tiles -->
-            <div data-stage="3" class="stage-overlay absolute inset-0 flex flex-col items-start justify-end pb-24 sm:pb-28 px-6 sm:px-14 lg:px-24 pointer-events-none">
+            <div data-stage="3" style="opacity:0;visibility:hidden;" class="stage-overlay absolute inset-0 flex flex-col items-start justify-end pb-24 sm:pb-28 px-6 sm:px-14 lg:px-24 pointer-events-none">
                 <div class="max-w-2xl px-6 py-6 rounded-2xl bg-gradient-to-r from-railway-900/88 via-railway-900/70 to-transparent backdrop-blur-sm border-l-2 border-amber-400">
                     <p class="text-[11px] uppercase tracking-[0.25em] text-amber-300 font-sans font-light mb-2">
                         Harvested Telemetry
@@ -225,7 +225,7 @@
             </div>
 
             <!-- Stage 5: Lift Out Toward Sunrise Horizon -->
-            <div data-stage="4" class="stage-overlay absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none">
+            <div data-stage="4" style="opacity:0;visibility:hidden;" class="stage-overlay absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none">
                 <div class="stage-cta max-w-3xl px-7 py-8 rounded-3xl bg-railway-900/60 backdrop-blur-md border border-amber-400/25 shadow-2xl">
                     <p class="text-[11px] uppercase tracking-[0.28em] text-amber-300 font-sans font-light mb-3">
                         Ready to Explore
@@ -1352,7 +1352,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="station3d.js"></script>
+    <script src="station3d.js?v=3"></script>
     <script src="script.js"></script>
 </body>
 </html>
