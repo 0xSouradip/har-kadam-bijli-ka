@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Create floating "+X.X J" particle
             const rect = stepTileBtn.getBoundingClientRect();
             const badge = document.createElement('div');
-            badge.className = 'fixed font-mono font-bold text-xs text-white pointer-events-none transition-all duration-700 z-50';
+            badge.className = 'fixed font-mono font-bold text-xs text-cyan-300 pointer-events-none transition-all duration-700 z-50';
             badge.style.left = `${e.clientX || (rect.left + rect.width / 2)}px`;
             badge.style.top = `${e.clientY || (rect.top + 20)}px`;
             badge.textContent = `+${stepJ} J (${peakV}V)`;
@@ -165,36 +165,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 datasets: [
                     {
                         label: 'Kinetic Generation (kW)',
-                        borderColor: '#ffffff',
-                        backgroundColor: 'rgba(255, 255, 255, 0.10)',
+                        borderColor: '#06b6d4',
+                        backgroundColor: 'rgba(6, 182, 212, 0.15)',
                         borderWidth: 2,
                         fill: true,
                         tension: 0.4,
-                        pointRadius: 0,
-                        pointHoverRadius: 4,
                         data: []
                     },
                     {
                         label: 'Solar PV Generation (kW)',
-                        borderColor: '#a1a1a1',
-                        backgroundColor: 'rgba(161, 161, 161, 0.06)',
-                        borderDash: [4, 4],
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.15)',
                         borderWidth: 2,
                         fill: true,
                         tension: 0.4,
-                        pointRadius: 0,
-                        pointHoverRadius: 4,
                         data: []
                     },
                     {
                         label: 'Station Baseline Load (kW)',
-                        borderColor: '#666666',
-                        borderDash: [8, 5],
-                        borderWidth: 1.5,
+                        borderColor: '#10b981',
+                        borderDash: [5, 5],
+                        borderWidth: 2,
                         fill: false,
                         tension: 0.3,
-                        pointRadius: 0,
-                        pointHoverRadius: 4,
                         data: []
                     }
                 ]
@@ -207,23 +200,22 @@ document.addEventListener('DOMContentLoaded', () => {
                     tooltip: {
                         mode: 'index',
                         intersect: false,
-                        backgroundColor: '#0a0a0a',
+                        backgroundColor: '#0b1622',
                         titleColor: '#ffffff',
-                        bodyColor: '#a1a1a1',
-                        borderColor: 'rgba(255, 255, 255, 0.18)',
+                        borderColor: '#1e293b',
                         borderWidth: 1
                     }
                 },
                 scales: {
                     x: {
-                        grid: { color: 'rgba(255, 255, 255, 0.06)' },
-                        ticks: { color: '#737373', font: { family: 'Inter', size: 10 } }
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#94a3b8', font: { family: 'Outfit', size: 10 } }
                     },
                     y: {
-                        grid: { color: 'rgba(255, 255, 255, 0.06)' },
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
                         ticks: {
-                            color: '#737373',
-                            font: { family: 'Inter', size: 10 },
+                            color: '#94a3b8',
+                            font: { family: 'Outfit', size: 10 },
                             callback: (v) => `${v} kW`
                         }
                     }
@@ -277,13 +269,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const selfSufficiencyPct = Math.min(100, (totalKwhPerDay / stationDailyLoadKwh) * 100);
 
         // Update UI Outputs
-        if (outTotalKwh) outTotalKwh.innerHTML = `${Math.round(totalKwhPerDay).toLocaleString()} <span class="text-sm font-normal text-[#a1a1a1]">kWh/day</span>`;
+        if (outTotalKwh) outTotalKwh.innerHTML = `${Math.round(totalKwhPerDay).toLocaleString()} <span class="text-sm font-normal text-slate-400">kWh/day</span>`;
         if (outAnnualMwh) outAnnualMwh.textContent = `${Math.round(annualMwh).toLocaleString()} MWh/year`;
-        if (outKineticKwh) outKineticKwh.innerHTML = `${Math.round(kineticKwhPerDay).toLocaleString()} <span class="text-sm font-normal text-[#a1a1a1]">kWh/day</span>`;
+        if (outKineticKwh) outKineticKwh.innerHTML = `${Math.round(kineticKwhPerDay).toLocaleString()} <span class="text-sm font-normal text-slate-400">kWh/day</span>`;
         if (outFootstepsTapped) outFootstepsTapped.textContent = `${Math.round(effectiveSteps).toLocaleString()} steps captured`;
-        if (outSolarKwh) outSolarKwh.innerHTML = `${Math.round(solarKwhPerDay).toLocaleString()} <span class="text-sm font-normal text-[#a1a1a1]">kWh/day</span>`;
+        if (outSolarKwh) outSolarKwh.innerHTML = `${Math.round(solarKwhPerDay).toLocaleString()} <span class="text-sm font-normal text-slate-400">kWh/day</span>`;
         if (outSolarCapacity) outSolarCapacity.textContent = `${Math.round(solarKwPeak)} kWp installed`;
-        if (outCarbonOffset) outCarbonOffset.innerHTML = `${Math.round(annualCo2Tons).toLocaleString()} <span class="text-sm font-normal text-[#a1a1a1]">Tons</span>`;
+        if (outCarbonOffset) outCarbonOffset.innerHTML = `${Math.round(annualCo2Tons).toLocaleString()} <span class="text-sm font-normal text-slate-400">Tons</span>`;
 
         if (outRupeeSavings) {
             if (annualRupeeSavings >= 10000000) {
@@ -479,11 +471,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // -------------------------------------------------------------
-    // 6. Interactive Canvas Particle Animation (Monochrome Energy Flow)
+    // 6. Interactive Canvas Particle Animation (Energy Flow)
     // -------------------------------------------------------------
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canvas = document.getElementById('energyCanvas');
-    if (canvas && !prefersReducedMotion) {
+    if (canvas) {
         const ctx = canvas.getContext('2d');
         let width = canvas.width = window.innerWidth;
         let height = canvas.height = window.innerHeight;
@@ -493,23 +484,26 @@ document.addEventListener('DOMContentLoaded', () => {
             height = canvas.height = window.innerHeight;
         });
 
-        const particleCount = 40;
+        // Create particles
+        const particleCount = 45;
         const particles = [];
 
         for (let i = 0; i < particleCount; i++) {
             particles.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                vx: (Math.random() - 0.5) * 0.6,
-                vy: (Math.random() - 0.5) * 0.6,
-                radius: Math.random() * 1.8 + 0.8,
-                color: Math.random() > 0.6 ? '#ffffff' : (Math.random() > 0.5 ? '#a1a1a1' : '#525252')
+                vx: (Math.random() - 0.5) * 0.8,
+                vy: (Math.random() - 0.5) * 0.8,
+                radius: Math.random() * 2 + 1,
+                // Cyan for kinetic, Amber for solar, Emerald for grid
+                color: Math.random() > 0.5 ? '#06b6d4' : (Math.random() > 0.5 ? '#f59e0b' : '#10b981')
             });
         }
 
         function drawEnergyField() {
             ctx.clearRect(0, 0, width, height);
 
+            // Connect nearby particles
             for (let i = 0; i < particles.length; i++) {
                 for (let j = i + 1; j < particles.length; j++) {
                     const dx = particles[i].x - particles[j].x;
@@ -518,8 +512,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     if (dist < 130) {
                         ctx.beginPath();
-                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.11 * (1 - dist / 130)})`;
-                        ctx.lineWidth = 0.7;
+                        ctx.strokeStyle = `rgba(6, 182, 212, ${0.15 * (1 - dist / 130)})`;
+                        ctx.lineWidth = 0.8;
                         ctx.moveTo(particles[i].x, particles[i].y);
                         ctx.lineTo(particles[j].x, particles[j].y);
                         ctx.stroke();
@@ -527,6 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
+            // Draw individual particles
             particles.forEach(p => {
                 p.x += p.vx;
                 p.y += p.vy;
@@ -539,44 +534,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
                 ctx.fillStyle = p.color;
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = p.color;
                 ctx.fill();
+                ctx.shadowBlur = 0;
             });
 
             requestAnimationFrame(drawEnergyField);
         }
 
         drawEnergyField();
-    }
-
-    // -------------------------------------------------------------
-    // 7. Top Scroll Progress Line & Section Reveal Animations
-    // -------------------------------------------------------------
-    const scrollProgress = document.getElementById('scrollProgress');
-    if (scrollProgress) {
-        const updateScrollProgress = () => {
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-            scrollProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-        };
-        window.addEventListener('scroll', updateScrollProgress, { passive: true });
-        updateScrollProgress();
-    }
-
-    const revealElements = document.querySelectorAll('.reveal');
-    if (revealElements.length) {
-        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-            revealElements.forEach(el => el.classList.add('is-visible'));
-        } else {
-            const revealObserver = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        obs.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-            revealElements.forEach(el => revealObserver.observe(el));
-        }
     }
 });
