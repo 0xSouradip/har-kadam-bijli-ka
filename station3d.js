@@ -665,8 +665,9 @@
         const dt = Math.min(clock.getDelta(), 0.05);
         const elapsed = clock.elapsedTime;
 
-        // Smooth scroll damping (forward and backward)
-        currentProgress += (targetProgress - currentProgress) * 0.08;
+        // Keep scroll target synced every frame & apply smooth damping (forward and backward)
+        targetProgress = computeScrollProgress();
+        currentProgress += (targetProgress - currentProgress) * 0.1;
         applyCamera(currentProgress);
         updateOverlays(currentProgress);
 

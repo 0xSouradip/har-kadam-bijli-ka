@@ -131,18 +131,28 @@ input[type="range"]::-webkit-slider-thumb {
     box-shadow: 0 0 25px rgba(6, 182, 212, 0.15), inset 0 0 15px rgba(6, 182, 212, 0.05);
 }
 
+/* Prevent horizontal overflow without breaking position: sticky */
+html, body {
+    overflow-x: clip;
+}
+
 /* 3D Opening Scroll Stage Overlays */
 .stage-overlay {
     opacity: 0;
     transform: translateY(18px);
     transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     visibility: hidden;
+    pointer-events: none;
 }
 
 .stage-overlay.is-active {
     opacity: 1;
     transform: translateY(0);
     visibility: visible;
+}
+
+.stage-overlay.is-active .stage-cta {
+    pointer-events: auto;
 }
 
 .stage-dot.is-active {
